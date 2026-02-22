@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+</head>
+<body>
+    <div class="clock">
+        <div class="clockface">
+            <div class="hand hour-hand"></div>
+            <div class="hand minute-hand"></div>
+            <div class="hand second-hand"></div>
+        </div>
+    </div>
+    <style>
+        html {
+            background: #018DED url(https://images.pexels.com/photos/242616/pexels-photo-242616.jpeg);
+            background-size: cover;
+            font-family: Helvetica;
+            text-align: center;
+            font-size: 10px;
+        }
+        
+        body {
+            font-size: 2rem;
+            display: flex;
+            flex: 1;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        
+        .clock {
+            width: 30rem;
+            height: 30rem;
+            border: 20px solid rgb(8, 41, 103);
+            border-radius: 50%;
+            margin: 50px auto;
+            position: relative;
+            padding: 2rem;
+            box-shadow: 
+                0 0 0 4px rgba(0,0,0,0.1),
+                inset 0 0 0 3px #efefef,
+                inset 0 0 10px black,
+                0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .clockface {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: translateY(-3px);
+        }
+        
+        .hand {
+            width: 50%;
+            height: 6px;
+            background: black;
+            position: absolute;
+            top: 50%;
+            transform-origin: 100%;
+            transform: rotate(90deg);
+            transition: all 0.05s;
+            transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+        }
+        
+        .hour-hand {
+            width: 35%;
+            left: 15%;
+            height: 8px;
+            background: #2b2a6c;
+        }
+        
+        .minute-hand {
+            width: 45%;
+            left: 5%;
+            height: 6px;
+            background: #2b2a6c;
+        }
+        
+        .second-hand {
+            width: 48%;
+            left: 2%;
+            height: 4px;
+            background: rgb(223, 75, 75);
+        }
+    </style>
+    <script>
+        const sechand=document.querySelector('.second-hand');
+        const minhand=document.querySelector('.minute-hand');
+        const hourhand=document.querySelector('.hour-hand');
+
+        function setdate(){
+         const now =new Date();
+         const seconds=now.getSeconds();
+         const secdeg=((seconds/60)*360)+90;
+         sechand.style.transform=`rotate(${secdeg}deg)`;
+
+         const mins=now.getMinutes();
+         const mindeg= ((mins/60)*360)+90;
+         minhand.style.transform=`rotate(${mindeg}deg)`;
+
+         const hours=now.getHours();
+         const hourdeg= ((hours/12)*360)+90;
+         hourhand.style.transform=`rotate(${hourdeg}deg)`;
+
+        }
+        setInterval(setdate,1000);
+    </script>
+</body>
+</html>
